@@ -17,7 +17,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
@@ -30,12 +30,8 @@ jobs:
       - name: Setup Android SDK (platform-tools, build-tools, ndk)
         uses: android-actions/setup-android@v4
         with:
-          packages: |
-            platform-tools
-            platforms;android-33
-            build-tools;32.0.0
-            ndk;21.4.7075529
-            cmdline-tools;latest
+          packages: 'platform-tools platforms;android-33 build-tools;32.0.0 ndk;21.4.7075529'
+
 
       - name: Install system packages (7zip, unzip, jq, wget)
         run: |
