@@ -10,7 +10,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-      steps:
+    steps:
       - name: Checkout
         uses: actions/checkout@v5
         with:
@@ -44,7 +44,6 @@ jobs:
 
       - name: Make repo bin/ executables and add to PATH
         run: |
-          # Ensure repo/bin exists and is executable
           if [ -d "$GITHUB_WORKSPACE/bin" ]; then
             chmod +x "$GITHUB_WORKSPACE/bin"/* || true
             echo "$GITHUB_WORKSPACE/bin" >> $GITHUB_PATH
@@ -55,14 +54,12 @@ jobs:
 
       - name: Ensure Android tools (ndk/build-tools) are in PATH
         run: |
-          # Add first found NDK folder to PATH (if present)
           if [ -d "$ANDROID_SDK_ROOT/ndk" ]; then
             ndk_dir=$(ls -1 "$ANDROID_SDK_ROOT/ndk" | head -n1)
             echo "Found NDK: $ndk_dir"
             echo "$ANDROID_SDK_ROOT/ndk/$ndk_dir" >> $GITHUB_PATH
           fi
 
-          # Add build-tools (prefer 32.0.0)
           if [ -d "$ANDROID_SDK_ROOT/build-tools/32.0.0" ]; then
             echo "$ANDROID_SDK_ROOT/build-tools/32.0.0" >> $GITHUB_PATH
           else
@@ -71,7 +68,6 @@ jobs:
             done
           fi
 
-          # platform-tools
           if [ -d "$ANDROID_SDK_ROOT/platform-tools" ]; then
             echo "$ANDROID_SDK_ROOT/platform-tools" >> $GITHUB_PATH
           fi
